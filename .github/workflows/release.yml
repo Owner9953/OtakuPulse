@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag to release"
+        description: "Tag to release (for example v1.1.0)"
         required: true
-        default: "v1.0.0"
+        default: "v1.1.0"
 
 permissions:
   contents: write
@@ -32,5 +32,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          name: OtakuPulse ${{ github.event.inputs.tag || github.ref_name }}
+          generate_release_notes: true
           files: otakupulse-extension.zip
-          generate_release_notes: false
+          overwrite_files: true
