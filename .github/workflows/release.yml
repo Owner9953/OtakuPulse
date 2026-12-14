@@ -1,0 +1,26 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install build deps
+        run: cd twbuild && npm ci
+      - name: Build CSS
+        run: cd twbuild && npm run build
+      - name: Package extension
+        run: cd chrome-extension && zip -r ../otakupulse-extension.zip .
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: otakupulse-extension.zip
+          generate_release_notes: true

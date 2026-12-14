@@ -2,6 +2,9 @@
   "manifest_version": 3,
   "name": "OtakuPulse",
   "version": "1.0.0",
+  "version_name": "1.0.0",
+  "author": "OtakuPulse Contributors",
+  "homepage_url": "https://github.com/Owner9953/OtakuPulse",
   "description": "Lightweight extension that fetches anime news, episodes, and Hindi dubbed anime updates from multiple sites.",
   "icons": {
     "16": "icons/icon16.png",

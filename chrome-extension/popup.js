@@ -26,20 +26,6 @@ const footerSource = document.getElementById("footerSource");
 const sourceSelect = document.getElementById("sourceSelect");
 const hindiDubBtn = document.getElementById("hindiDubBtn");
 
-function sanitizeHtml(html) {
-  if (!html) return "";
-  let s = String(html);
-  s = s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
-  s = s.replace(/<img\b[^>]*>/gi, "");
-  s = s.replace(/<iframe\b[^>]*>[\s\S]*?<\/iframe>/gi, "");
-  s = s.replace(/<object\b[^>]*>[\s\S]*?<\/object>/gi, "");
-  s = s.replace(/<embed\b[^>]*>/gi, "");
-  s = s.replace(/\s+on[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "");
-  s = s.replace(/(href|src)\s*=\s*("|')\s*javascript:[^"']*("|')/gi, "$1=$2#$3");
-  s = s.replace(/file:\/\/[^\s"'<>]*/gi, "");
-  return s;
-}
-
 function stripHtml(html) {
   if (!html) return "";
   let s = String(html);
@@ -75,7 +61,6 @@ function getEncodedEl(it) {
 
 const DEEP_MAX_PAGE = 8;
 let deepLoaded = false;
-let deepLoading = false;
 let deepLoadPromise = null;
 
 async function fetchFeed(feed, page = 1) {
@@ -186,7 +171,6 @@ async function fetchFeedPages(feed, startPage, endPage) {
 function loadDeep() {
   if (deepLoaded) return Promise.resolve();
   if (deepLoadPromise) return deepLoadPromise;
-  deepLoading = true;
   deepLoadPromise = (async () => {
     try {
       const results = await Promise.all(FEEDS.map((f) => fetchFeedPages(f, 2, DEEP_MAX_PAGE)));
@@ -200,7 +184,6 @@ function loadDeep() {
       deepLoaded = true;
       updateFooter();
     } finally {
-      deepLoading = false;
     }
   })();
   return deepLoadPromise;

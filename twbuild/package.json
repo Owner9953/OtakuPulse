@@ -1,1 +1,4 @@
-{"name":"twbuild","version":"1.0.0","private":true,"devDependencies":{"tailwindcss":"^3.4.17"}}
+{"name":"twbuild","version":"1.0.0","private":true,
+  "scripts": {
+    "build": "tailwindcss -c tailwind.config.js -i src/input.css -o ../chrome-extension/popup.css --minify"
+  },"devDependencies":{"tailwindcss":"^3.4.17"}}
