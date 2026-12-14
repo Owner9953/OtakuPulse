@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OtakuPulse</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Poppins:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .feed-scroll::-webkit-scrollbar { width: 6px; }
+    .feed-scroll::-webkit-scrollbar-track { background: transparent; }
+    .feed-scroll::-webkit-scrollbar-thumb { background: #2C3829; border-radius: 9999px; }
+    .feed-scroll::-webkit-scrollbar-thumb:hover { background: #73D7D0; }
+    html, body { height: 100%; overflow: hidden; margin: 0; }
+    header, #filtersBar, footer, .flex-1 { overflow: hidden; }
+    nav { overflow: visible; }
+    #newsList { overflow-y: auto; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+
+  <div class="w-full mx-auto h-full flex flex-col bg-dark-surface border-x border-dark-outline-variant" data-stitch-vh="h-full===min-h-screen">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-20 bg-dark-surface-container-low border-b border-dark-outline-variant px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <img src="icons/icon48.png" alt="OtakuPulse mascot" class="w-7 h-7 rounded-sm object-cover border border-dark-outline-variant">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tracking-tight">
+          OtakuPulse
+        </span>
+      </div>
+
+      <div id="searchWrap" class="flex-1 min-w-0 relative">
+        <span class="material-symbols-outlined text-body-lg text-dark-on-surface-variant absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+        <input id="searchInput" type="search" placeholder="Search anime, ep..." aria-label="Search anime news and episodes" class="w-full pl-8 pr-gutter-sm py-1.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-label-lg focus:outline-none focus:border-dark-primary-container focus:ring-1 focus:ring-dark-primary-container transition-colors duration-state-change ease-state-change">
+      </div>
+
+      <!-- COMPONENT: button-icon -->
+      <button id="refreshBtn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Refresh feeds" aria-label="Refresh feeds" class="shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary-container hover:text-dark-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary-container transition-colors duration-state-change ease-state-change">
+        <span id="refreshIcon" class="material-symbols-outlined text-body-lg" aria-hidden="true">refresh</span>
+      </button>
+    </header>
+
+    <!-- Compact Source Bar: Dropdown + Special Hindi Dub News Icon -->
+    <nav aria-label="Anime and Hindi dub sources" class="bg-dark-surface-container-low border-b border-dark-outline-variant px-gutter-md py-gutter-sm flex items-center gap-gutter-sm shrink-0 relative z-20">
+      <span class="material-symbols-outlined text-body-lg text-dark-primary-container shrink-0" aria-hidden="true">live_tv</span>
+      <select id="sourceSelect" aria-label="Episode sources" class="flex-1 min-w-0 px-gutter-md py-1.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-lg focus:outline-none focus:border-dark-primary-container focus:ring-1 focus:ring-dark-primary-container transition-colors duration-state-change ease-state-change">
+        <option value="tw4a">ToonWorld4All</option>
+        <option value="gokuhd">GokuHD</option>
+        <option value="animedubhindi">Anime Dub Hindi</option>
+        <option value="animevilla">AnimeVilla</option>
+        <option value="animehub4u">AnimeHub4U</option>
+      </select>
+
+      <!-- Special Hindi Dub News Icon Button -->
+      <!-- COMPONENT: button-icon -->
+      <button id="hindiDubBtn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" data-tab="hindidub" type="button" title="Hindi Dub News" aria-label="Hindi Dub News" aria-pressed="false" class="shrink-0 inline-flex items-center justify-center w-9 h-8 rounded-sm bg-dark-secondary-container text-dark-on-secondary-container border border-dark-secondary hover:bg-dark-secondary hover:text-dark-on-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary-container transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">newspaper</span>
+      </button>
+    </nav>
+
+    <!-- Filter Chips Bar -->
+    <div id="filtersBar" class="bg-dark-surface-container-low border-b border-dark-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm shrink-0">
+      <div id="tagFilters" class="flex flex-wrap items-center gap-gutter-xs">
+        <!-- Populated dynamically -->
+      </div>
+      <span id="resultCount" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums shrink-0">
+        0 drops
+      </span>
+    </div>
+
+    <!-- Feed List -->
+    <main id="newsList" class="flex-1 min-h-0 px-gutter-md py-gutter-md flex flex-col gap-gutter-xs feed-scroll">
+      <!-- Populated dynamically -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-surface-container-low border-t border-dark-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm shrink-0">
+      <div class="flex items-center gap-gutter-xs">
+        <span class="w-2 h-2 rounded-full bg-dark-secondary inline-block" aria-hidden="true"></span>
+        <span id="lastUpdated" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
+          Updated --:--
+        </span>
+      </div>
+      <span id="footerSource" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">
+        0 feeds synced
+      </span>
+    </footer>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

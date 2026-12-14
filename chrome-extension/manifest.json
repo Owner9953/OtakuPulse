@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "OtakuPulse",
+  "version": "1.0.0",
+  "description": "Lightweight extension that fetches anime news, episodes, and Hindi dubbed anime updates from multiple sites.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "OtakuPulse"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "permissions": [
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://toonworld4all.me/*",
+    "https://animemirchi.com/*",
+    "https://animenewsindia.com/*",
+    "https://cr-news-api-service.prd.crunchyrollsvc.com/*",
+    "https://gokuhd.com/*",
+    "https://gokuhd.my/*",
+    "https://www.animedubhindi.link/*",
+    "https://animedubhindi.link/*",
+    "https://animevilla.org/*",
+    "https://www.animevilla.org/*",
+    "https://animehub4u.in/*",
+    "https://www.animehub4u.in/*",
+    "https://*/*"
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjdmrXPNR/kGHvBugsfrrTJVWDVmQe+nAV/NWMQl6NvwZUjttz0R3kJK7Wo9i3I0J6WlwZFSkOnNa+2SApL8KteykN+t1c3oLAJTOPM5G4xswEbymWKcg3N7b6uFwyaaWxkRrDBvfmUMn5JXDnI4Y6mQqeHBLmC8b8UHgYrNTVGCm+zJNFizZ6goOOsxekRThQP4YSzkiVCkrYBVS564eZ90PSv2OXmwixz9eFgiFS4JO/rZT7f87xcp3SLHIbY8TU+toANNpnYCLUuOGBM/xKScNGSeyWL31vaPaTIxw7p9+5HRq/m0Yh+rFppcUtPbf4hZCKnaO1LwXwOIOdO041wIDAQAB"
+}
